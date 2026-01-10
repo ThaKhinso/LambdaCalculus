@@ -82,6 +82,34 @@ void expr_printer(Expr* expr, std::string& out) {
     }
 }
 
+Expr* eval(Expr* expr) {
+    switch (expr->kind)
+    {
+    case EXPR_VAR:
+        return expr;
+        break;
+    case EXPR_FUNC:
+        return expr;
+        break;
+    case EXPR_APP:
+        switch (expr->as.app.lhs->kind)
+        {
+        case EXPR_VAR:
+            expr->as.app.rhs = eval(expr->as.app.rhs);
+        default:
+            break;
+        }
+        break;
+    default:
+        break;
+    }
+}
+
+int multiply(int a, int b) {
+    // <-- You can change this function while debugging!
+    return 3 * b;
+}
+
 int main() {
     Expr* True = func("then", func("else", var("then")));
     Expr* False = func("then", func("else", var("else")));
